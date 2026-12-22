@@ -1,0 +1,222 @@
+{
+  "passed": 30,
+  "versions": {
+    "pypdf": "6.11.0",
+    "Pillow": "11.3.0",
+    "PyMuPDF": "1.26.5",
+    "Poppler": "pdftoppm version 26.03.0"
+  },
+  "cases": [
+    {
+      "file": "overlay/invoice.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "textExtractable": true,
+      "maxCoveredLuma": 0
+    },
+    {
+      "file": "annotation/invoice.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenComment": true,
+      "popup": false
+    },
+    {
+      "file": "revision/invoice.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "priorTextOnly": true
+    },
+    {
+      "file": "form/invoice.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenWidget": true,
+      "defaultValue": false
+    },
+    {
+      "file": "overlay/brief.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "textExtractable": true,
+      "maxCoveredLuma": 0
+    },
+    {
+      "file": "annotation/brief.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenComment": true,
+      "popup": true
+    },
+    {
+      "file": "revision/brief.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "priorTextOnly": true
+    },
+    {
+      "file": "form/brief.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenWidget": true,
+      "defaultValue": true
+    },
+    {
+      "file": "overlay/source.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "textExtractable": true,
+      "maxCoveredLuma": 0
+    },
+    {
+      "file": "annotation/source.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenComment": true,
+      "popup": false
+    },
+    {
+      "file": "revision/source.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "priorTextOnly": true
+    },
+    {
+      "file": "form/source.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenWidget": true,
+      "defaultValue": true
+    },
+    {
+      "file": "overlay/payroll.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "textExtractable": true,
+      "maxCoveredLuma": 0
+    },
+    {
+      "file": "annotation/payroll.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenComment": true,
+      "popup": false
+    },
+    {
+      "file": "revision/payroll.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "priorTextOnly": true
+    },
+    {
+      "file": "form/payroll.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenWidget": true,
+      "defaultValue": false
+    },
+    {
+      "file": "overlay/contract.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "textExtractable": true,
+      "maxCoveredLuma": 8
+    },
+    {
+      "file": "annotation/contract.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenComment": true,
+      "popup": true
+    },
+    {
+      "file": "revision/contract.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "priorTextOnly": true
+    },
+    {
+      "file": "form/contract.pdf",
+      "render": "Poppler",
+      "singlePage": true,
+      "hiddenWidget": true,
+      "defaultValue": true
+    },
+    {
+      "file": "metadata/author.png",
+      "decoder": "Pillow",
+      "size": [
+        96,
+        64
+      ],
+      "text": true
+    },
+    {
+      "file": "metadata/software.png",
+      "decoder": "Pillow",
+      "size": [
+        96,
+        64
+      ],
+      "text": true
+    },
+    {
+      "file": "metadata/packet.png",
+      "decoder": "Pillow",
+      "size": [
+        96,
+        64
+      ],
+      "xmp": true
+    },
+    {
+      "file": "metadata/coordinates.jpg",
+      "decoder": "Pillow",
+      "size": [
+        96,
+        64
+      ],
+      "gps": true
+    },
+    {
+      "file": "metadata/creator.jpg",
+      "decoder": "Pillow",
+      "size": [
+        96,
+        64
+      ],
+      "xmp": true
+    },
+    {
+      "file": "clean/bar.pdf",
+      "render": "Poppler",
+      "singlePage": true
+    },
+    {
+      "file": "clean/divider.pdf",
+      "render": "Poppler",
+      "singlePage": true
+    },
+    {
+      "file": "clean/manual.pdf",
+      "render": "Poppler",
+      "singlePage": true
+    },
+    {
+      "file": "clean/pixels.png",
+      "decoder": "Pillow",
+      "size": [
+        96,
+        64
+      ]
+    },
+    {
+      "file": "clean/grayscale.jpg",
+      "decoder": "Pillow",
+      "size": [
+        96,
+        64
+      ]
+    }
+  ]
+}

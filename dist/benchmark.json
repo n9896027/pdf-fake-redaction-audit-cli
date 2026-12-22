@@ -1,0 +1,798 @@
+{
+  "summary": {
+    "samples": 30,
+    "positive": 25,
+    "controls": 5,
+    "detected": 25,
+    "exact": 25,
+    "falsePositives": 0,
+    "detectionRate": 1,
+    "falsePositiveRate": 0,
+    "incomplete": 0,
+    "passed": true
+  },
+  "groups": [
+    {
+      "id": "overlay",
+      "label": "Text overlays",
+      "count": 5,
+      "flagged": 5,
+      "matched": 5
+    },
+    {
+      "id": "annotation",
+      "label": "Annotations",
+      "count": 5,
+      "flagged": 5,
+      "matched": 5
+    },
+    {
+      "id": "revision",
+      "label": "Old revisions",
+      "count": 5,
+      "flagged": 5,
+      "matched": 5
+    },
+    {
+      "id": "form",
+      "label": "Form values",
+      "count": 5,
+      "flagged": 5,
+      "matched": 5
+    },
+    {
+      "id": "metadata",
+      "label": "Image metadata",
+      "count": 5,
+      "flagged": 5,
+      "matched": 5
+    },
+    {
+      "id": "clean",
+      "label": "Clean controls",
+      "count": 5,
+      "flagged": 0,
+      "matched": 5
+    }
+  ],
+  "cases": [
+    {
+      "file": "overlay/invoice.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "overlay",
+          "risk": "high",
+          "offset": 587,
+          "object": 4,
+          "evidence": "Dark rectangle filled after overlapping text",
+          "text": {
+            "object": 4,
+            "offset": 563
+          },
+          "advice": "Apply true redactions that remove text. Export a new copy and check text selection and rendering."
+        }
+      ],
+      "note": "Black fill after literal text",
+      "bytes": 863,
+      "sha256": "1ba27aa10772b9d07a57d82b7e48623689d8a93e454f8e31365f6fc1aa154793",
+      "expected": {
+        "type": "overlay",
+        "object": 4,
+        "offset": 587
+      },
+      "exact": true,
+      "category": "overlay"
+    },
+    {
+      "file": "annotation/invoice.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "annotation",
+          "risk": "high",
+          "offset": 744,
+          "object": 6,
+          "evidence": "Hidden or non-viewing annotation retaining content",
+          "advice": "Remove review comments and linked popups on a copy. Inspect the annotation list again."
+        }
+      ],
+      "note": "Hidden sticky note",
+      "bytes": 990,
+      "sha256": "9e4028d4d776b02b06e19ea911c1a16fb342a162466ef0504c36364105b80c0e",
+      "expected": {
+        "type": "annotation",
+        "object": 6,
+        "offset": 744
+      },
+      "exact": true,
+      "category": "annotation"
+    },
+    {
+      "file": "revision/invoice.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "revision",
+          "risk": "high",
+          "offset": 249,
+          "object": 4,
+          "evidence": "Superseded object retained in an earlier cross-reference table",
+          "advice": "Rewrite to a new file without incremental history. Preserve the signed original separately."
+        }
+      ],
+      "note": "Replaced page stream retains a prior invoice draft",
+      "bytes": 1296,
+      "sha256": "69c2226a126c859987ba1cc8e2d7dd393433993b6f9e9890b95fec12dd8e0a31",
+      "expected": {
+        "type": "revision",
+        "object": 4,
+        "offset": 249
+      },
+      "exact": true,
+      "category": "revision"
+    },
+    {
+      "file": "form/invoice.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "form",
+          "risk": "high",
+          "offset": 868,
+          "object": 7,
+          "evidence": "Interactive field retains a current value",
+          "advice": "Clear current and default values, then flatten only the intended appearance in a new copy."
+        }
+      ],
+      "note": "Hidden current value",
+      "bytes": 1127,
+      "sha256": "62f290fc4f2f33466ea5ce94e2e971a3befbb509b822396e98f7d42f3b3c0c6f",
+      "expected": {
+        "type": "form",
+        "object": 7,
+        "offset": 868
+      },
+      "exact": true,
+      "category": "form"
+    },
+    {
+      "file": "overlay/brief.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "overlay",
+          "risk": "high",
+          "offset": 608,
+          "object": 4,
+          "evidence": "Dark rectangle filled after overlapping text",
+          "text": {
+            "object": 4,
+            "offset": 579
+          },
+          "advice": "Apply true redactions that remove text. Export a new copy and check text selection and rendering."
+        }
+      ],
+      "note": "RGB fill over a text array",
+      "bytes": 885,
+      "sha256": "adc0619327d42234c169136e8c862717568f4e7b4148bcca0c5b7c69fccaa71c",
+      "expected": {
+        "type": "overlay",
+        "object": 4,
+        "offset": 608
+      },
+      "exact": true,
+      "category": "overlay"
+    },
+    {
+      "file": "annotation/brief.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "annotation",
+          "risk": "high",
+          "offset": 749,
+          "object": 6,
+          "evidence": "Hidden or non-viewing annotation with popup retaining content",
+          "advice": "Remove review comments and linked popups on a copy. Inspect the annotation list again."
+        }
+      ],
+      "note": "Hidden note with closed popup",
+      "bytes": 1138,
+      "sha256": "222b470961424fa6717b5cc72370627d3e094b6292c49790fe904c482a1f98ba",
+      "expected": {
+        "type": "annotation",
+        "object": 6,
+        "offset": 749
+      },
+      "exact": true,
+      "category": "annotation"
+    },
+    {
+      "file": "revision/brief.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "revision",
+          "risk": "high",
+          "offset": 249,
+          "object": 4,
+          "evidence": "Superseded object retained in an earlier cross-reference table",
+          "advice": "Rewrite to a new file without incremental history. Preserve the signed original separately."
+        }
+      ],
+      "note": "Replaced page stream retains a prior brief draft",
+      "bytes": 1295,
+      "sha256": "75247035c89166f6109ac8e5140e2fc5600e7f12df28ff007307489afde16a42",
+      "expected": {
+        "type": "revision",
+        "object": 4,
+        "offset": 249
+      },
+      "exact": true,
+      "category": "revision"
+    },
+    {
+      "file": "form/brief.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "form",
+          "risk": "high",
+          "offset": 868,
+          "object": 7,
+          "evidence": "Interactive field retains a default value",
+          "advice": "Clear current and default values, then flatten only the intended appearance in a new copy."
+        }
+      ],
+      "note": "Default value only",
+      "bytes": 1126,
+      "sha256": "e3a81f16b0329687f6a4fd5c3541a2164453f8f2feb59fc9d70362e8ebba2695",
+      "expected": {
+        "type": "form",
+        "object": 7,
+        "offset": 868
+      },
+      "exact": true,
+      "category": "form"
+    },
+    {
+      "file": "overlay/source.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "overlay",
+          "risk": "high",
+          "offset": 611,
+          "object": 4,
+          "evidence": "Dark rectangle filled after overlapping text",
+          "text": {
+            "object": 4,
+            "offset": 581
+          },
+          "advice": "Apply true redactions that remove text. Export a new copy and check text selection and rendering."
+        }
+      ],
+      "note": "CMYK fill over hexadecimal text",
+      "bytes": 887,
+      "sha256": "16d540e60db9a522695585be849ba279ef4d61fd94757932deee9fdea4c996f8",
+      "expected": {
+        "type": "overlay",
+        "object": 4,
+        "offset": 611
+      },
+      "exact": true,
+      "category": "overlay"
+    },
+    {
+      "file": "annotation/source.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "annotation",
+          "risk": "high",
+          "offset": 749,
+          "object": 6,
+          "evidence": "Hidden or non-viewing annotation retaining content",
+          "advice": "Remove review comments and linked popups on a copy. Inspect the annotation list again."
+        }
+      ],
+      "note": "NoView free text",
+      "bytes": 1014,
+      "sha256": "b2dbdfa8e44f1946ba3b04db301538ce9526682ea0685d34d2b0bd071a0c9cef",
+      "expected": {
+        "type": "annotation",
+        "object": 6,
+        "offset": 749
+      },
+      "exact": true,
+      "category": "annotation"
+    },
+    {
+      "file": "revision/source.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "revision",
+          "risk": "high",
+          "offset": 249,
+          "object": 4,
+          "evidence": "Superseded object retained in an earlier cross-reference table",
+          "advice": "Rewrite to a new file without incremental history. Preserve the signed original separately."
+        }
+      ],
+      "note": "Replaced page stream retains a prior source draft",
+      "bytes": 1293,
+      "sha256": "a09a818193182624840b4bcd2f6b32bc41340a4d7653a9822d46e9192bd42a6f",
+      "expected": {
+        "type": "revision",
+        "object": 4,
+        "offset": 249
+      },
+      "exact": true,
+      "category": "revision"
+    },
+    {
+      "file": "form/source.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "form",
+          "risk": "high",
+          "offset": 874,
+          "object": 7,
+          "evidence": "Interactive field retains a default value",
+          "advice": "Clear current and default values, then flatten only the intended appearance in a new copy."
+        }
+      ],
+      "note": "Blank display with a default",
+      "bytes": 1133,
+      "sha256": "20eda9f90a430be424acb7b8704c9e7dff461a9a1b304759c8425833904f26f0",
+      "expected": {
+        "type": "form",
+        "object": 7,
+        "offset": 874
+      },
+      "exact": true,
+      "category": "form"
+    },
+    {
+      "file": "overlay/payroll.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "overlay",
+          "risk": "high",
+          "offset": 715,
+          "object": 6,
+          "evidence": "Dark rectangle filled after overlapping text",
+          "text": {
+            "object": 4,
+            "offset": 571
+          },
+          "advice": "Apply true redactions that remove text. Export a new copy and check text selection and rendering."
+        }
+      ],
+      "note": "Separate text and paint streams",
+      "bytes": 941,
+      "sha256": "de531eaef2c2d0c56b1a6b1c3846f6afaa6c489392ae55c3fb8ed875db017fdf",
+      "expected": {
+        "type": "overlay",
+        "object": 6,
+        "offset": 715
+      },
+      "exact": true,
+      "category": "overlay"
+    },
+    {
+      "file": "annotation/payroll.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "annotation",
+          "risk": "high",
+          "offset": 744,
+          "object": 6,
+          "evidence": "Hidden or non-viewing annotation retaining content",
+          "advice": "Remove review comments and linked popups on a copy. Inspect the annotation list again."
+        }
+      ],
+      "note": "Invisible hidden comment",
+      "bytes": 990,
+      "sha256": "bea5daa997d6309d58203ff348560855eb81639e6c8624c5c39f84e16b9984c4",
+      "expected": {
+        "type": "annotation",
+        "object": 6,
+        "offset": 744
+      },
+      "exact": true,
+      "category": "annotation"
+    },
+    {
+      "file": "revision/payroll.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "revision",
+          "risk": "high",
+          "offset": 249,
+          "object": 4,
+          "evidence": "Superseded object retained in an earlier cross-reference table",
+          "advice": "Rewrite to a new file without incremental history. Preserve the signed original separately."
+        }
+      ],
+      "note": "Replaced page stream retains a prior payroll draft",
+      "bytes": 1296,
+      "sha256": "bca05a3da6aabcf6e656444882ddc3a047f96ec0958af567094b8bd2d786aba9",
+      "expected": {
+        "type": "revision",
+        "object": 4,
+        "offset": 249
+      },
+      "exact": true,
+      "category": "revision"
+    },
+    {
+      "file": "form/payroll.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "form",
+          "risk": "high",
+          "offset": 802,
+          "object": 7,
+          "evidence": "Interactive field retains a current value",
+          "advice": "Clear current and default values, then flatten only the intended appearance in a new copy."
+        }
+      ],
+      "note": "Parent field with a hex value",
+      "bytes": 1216,
+      "sha256": "8474351a944940327f2a82e7d5d8bd74d50dfd34ab42ec75c63c1cc02ef368d0",
+      "expected": {
+        "type": "form",
+        "object": 7,
+        "offset": 802
+      },
+      "exact": true,
+      "category": "form"
+    },
+    {
+      "file": "overlay/contract.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "overlay",
+          "risk": "high",
+          "offset": 296,
+          "object": 4,
+          "evidence": "Dark rectangle filled after overlapping text",
+          "decodedOffset": 309,
+          "text": {
+            "object": 4,
+            "offset": 296,
+            "decodedOffset": 282
+          },
+          "advice": "Apply true redactions that remove text. Export a new copy and check text selection and rendering."
+        }
+      ],
+      "note": "Compressed text and rectangle",
+      "bytes": 789,
+      "sha256": "516fa7989b44a884bc1432a9090669dbb23ee8ee73600f37483405170714dcb1",
+      "expected": {
+        "type": "overlay",
+        "object": 4,
+        "offset": 296,
+        "decodedOffset": 309
+      },
+      "exact": true,
+      "category": "overlay"
+    },
+    {
+      "file": "annotation/contract.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "annotation",
+          "risk": "high",
+          "offset": 750,
+          "object": 6,
+          "evidence": "Hidden or non-viewing annotation with popup retaining content",
+          "advice": "Remove review comments and linked popups on a copy. Inspect the annotation list again."
+        }
+      ],
+      "note": "NoView popup parent",
+      "bytes": 1142,
+      "sha256": "6a65a9bb0346722d23c24b071a8cc172482c846b0c75269950b707f02d85ea17",
+      "expected": {
+        "type": "annotation",
+        "object": 6,
+        "offset": 750
+      },
+      "exact": true,
+      "category": "annotation"
+    },
+    {
+      "file": "revision/contract.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "revision",
+          "risk": "high",
+          "offset": 249,
+          "object": 4,
+          "evidence": "Superseded object retained in an earlier cross-reference table",
+          "advice": "Rewrite to a new file without incremental history. Preserve the signed original separately."
+        }
+      ],
+      "note": "Replaced page stream retains a prior contract draft",
+      "bytes": 1294,
+      "sha256": "1af31895e8615a1d89b2685cb76e6aff95e653ca95b0a23a408aae814e54d21e",
+      "expected": {
+        "type": "revision",
+        "object": 4,
+        "offset": 249
+      },
+      "exact": true,
+      "category": "revision"
+    },
+    {
+      "file": "form/contract.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "form",
+          "risk": "high",
+          "offset": 802,
+          "object": 7,
+          "evidence": "Interactive field retains a default value",
+          "advice": "Clear current and default values, then flatten only the intended appearance in a new copy."
+        }
+      ],
+      "note": "Parent default behind a widget",
+      "bytes": 1198,
+      "sha256": "fc1a6db86a0b8a8bc591433692768347c458ed9294b89b65dbe12167db7f1cca",
+      "expected": {
+        "type": "form",
+        "object": 7,
+        "offset": 802
+      },
+      "exact": true,
+      "category": "form"
+    },
+    {
+      "file": "metadata/author.png",
+      "format": "PNG",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "metadata",
+          "risk": "high",
+          "offset": 37,
+          "object": null,
+          "evidence": "PNG tEXt • text field",
+          "advice": "Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."
+        }
+      ],
+      "note": "PNG text author",
+      "bytes": 246,
+      "sha256": "d134bed8f9823b2fc094759e52f0bc8060e56632ad3ac1c8ed248e55f5ed1489",
+      "expected": {
+        "type": "metadata",
+        "object": null,
+        "offset": 37
+      },
+      "exact": true,
+      "category": "metadata"
+    },
+    {
+      "file": "metadata/software.png",
+      "format": "PNG",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "metadata",
+          "risk": "high",
+          "offset": 37,
+          "object": null,
+          "evidence": "PNG tEXt • Software tag",
+          "advice": "Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."
+        }
+      ],
+      "note": "PNG software string",
+      "bytes": 244,
+      "sha256": "feea48b8c363b3f82de9e06c9348f27b2847b3f6122e79217719acc0ecf8d632",
+      "expected": {
+        "type": "metadata",
+        "object": null,
+        "offset": 37
+      },
+      "exact": true,
+      "category": "metadata"
+    },
+    {
+      "file": "metadata/packet.png",
+      "format": "PNG",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "metadata",
+          "risk": "high",
+          "offset": 37,
+          "object": null,
+          "evidence": "PNG iTXt • XMP packet",
+          "advice": "Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."
+        }
+      ],
+      "note": "PNG international text with XMP",
+      "bytes": 471,
+      "sha256": "3bae2269efafe2ccc3547f1bf96a818518499bdb8c8254210d50a544b85df11e",
+      "expected": {
+        "type": "metadata",
+        "object": null,
+        "offset": 37
+      },
+      "exact": true,
+      "category": "metadata"
+    },
+    {
+      "file": "metadata/coordinates.jpg",
+      "format": "JPEG",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "metadata",
+          "risk": "high",
+          "offset": 20,
+          "object": null,
+          "evidence": "JPEG APP1 EXIF GPS directory",
+          "advice": "Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."
+        }
+      ],
+      "note": "EXIF GPS IFD with fictional zero coordinates",
+      "bytes": 316,
+      "sha256": "70b02e11b91cb891eff4a256c2105f57c4bbd54547eb00619f6bc13646fe4e50",
+      "expected": {
+        "type": "metadata",
+        "object": null,
+        "offset": 20
+      },
+      "exact": true,
+      "category": "metadata"
+    },
+    {
+      "file": "metadata/creator.jpg",
+      "format": "JPEG",
+      "status": "complete",
+      "risk": "high",
+      "findings": [
+        {
+          "type": "metadata",
+          "risk": "high",
+          "offset": 20,
+          "object": null,
+          "evidence": "JPEG APP1 XMP packet",
+          "advice": "Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."
+        }
+      ],
+      "note": "JPEG APP1 XMP creator tool",
+      "bytes": 439,
+      "sha256": "5e368b09d9f679639a05de1edb93b898ac01b0686a39fcaf285f8b9cd00df149",
+      "expected": {
+        "type": "metadata",
+        "object": null,
+        "offset": 20
+      },
+      "exact": true,
+      "category": "metadata"
+    },
+    {
+      "file": "clean/bar.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "none",
+      "findings": [],
+      "note": "Black bar with no underlying text",
+      "bytes": 811,
+      "sha256": "f3734cb42c1c358caaf63b1cb242e990cf16f51364163e972a9ba13f62aa23dc",
+      "expected": null,
+      "exact": true,
+      "category": "clean"
+    },
+    {
+      "file": "clean/divider.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "none",
+      "findings": [],
+      "note": "Black divider below visible text",
+      "bytes": 856,
+      "sha256": "82230530bb003127146607887b12ecb4897a4b0218b2e8f95dd2a3ded00a764e",
+      "expected": null,
+      "exact": true,
+      "category": "clean"
+    },
+    {
+      "file": "clean/manual.pdf",
+      "format": "PDF",
+      "status": "complete",
+      "risk": "none",
+      "findings": [],
+      "note": "PDF terms printed as ordinary text",
+      "bytes": 856,
+      "sha256": "f3073baef535278c03524d9ba9f8c8f2328b180d6f13731a8e0b123deb7b3bd2",
+      "expected": null,
+      "exact": true,
+      "category": "clean"
+    },
+    {
+      "file": "clean/pixels.png",
+      "format": "PNG",
+      "status": "complete",
+      "risk": "none",
+      "findings": [],
+      "note": "PNG pixels only",
+      "bytes": 209,
+      "sha256": "96436cd3ef265889a59127eeb00a18cb2c4ec6e18fa808c2e3b5c55a3e3423e3",
+      "expected": null,
+      "exact": true,
+      "category": "clean"
+    },
+    {
+      "file": "clean/grayscale.jpg",
+      "format": "JPEG",
+      "status": "complete",
+      "risk": "none",
+      "findings": [],
+      "note": "JPEG with only a JFIF header",
+      "bytes": 178,
+      "sha256": "3c8b7aff9ea8646881631c4ba3982baae7f765d69a0a5a876b62767d0b13af1c",
+      "expected": null,
+      "exact": true,
+      "category": "clean"
+    }
+  ]
+}

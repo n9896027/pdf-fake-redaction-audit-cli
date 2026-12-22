@@ -1,0 +1,5 @@
+.tmp/
+.DS_Store
+node_modules/
+*.log
+w2-s6-report.md

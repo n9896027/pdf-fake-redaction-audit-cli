@@ -1,0 +1,80 @@
+"corpus/annotation/brief.pdf"  PDF  HIGH  complete
+  annotation • byte 749 • object 6 • Hidden or non-viewing annotation with popup retaining content
+  Remove review comments and linked popups on a copy. Inspect the annotation list again.
+"corpus/annotation/contract.pdf"  PDF  HIGH  complete
+  annotation • byte 750 • object 6 • Hidden or non-viewing annotation with popup retaining content
+  Remove review comments and linked popups on a copy. Inspect the annotation list again.
+"corpus/annotation/invoice.pdf"  PDF  HIGH  complete
+  annotation • byte 744 • object 6 • Hidden or non-viewing annotation retaining content
+  Remove review comments and linked popups on a copy. Inspect the annotation list again.
+"corpus/annotation/payroll.pdf"  PDF  HIGH  complete
+  annotation • byte 744 • object 6 • Hidden or non-viewing annotation retaining content
+  Remove review comments and linked popups on a copy. Inspect the annotation list again.
+"corpus/annotation/source.pdf"  PDF  HIGH  complete
+  annotation • byte 749 • object 6 • Hidden or non-viewing annotation retaining content
+  Remove review comments and linked popups on a copy. Inspect the annotation list again.
+"corpus/clean/bar.pdf"  PDF  NONE  complete
+"corpus/clean/divider.pdf"  PDF  NONE  complete
+"corpus/clean/grayscale.jpg"  JPEG  NONE  complete
+"corpus/clean/manual.pdf"  PDF  NONE  complete
+"corpus/clean/pixels.png"  PNG  NONE  complete
+"corpus/form/brief.pdf"  PDF  HIGH  complete
+  form • byte 868 • object 7 • Interactive field retains a default value
+  Clear current and default values, then flatten only the intended appearance in a new copy.
+"corpus/form/contract.pdf"  PDF  HIGH  complete
+  form • byte 802 • object 7 • Interactive field retains a default value
+  Clear current and default values, then flatten only the intended appearance in a new copy.
+"corpus/form/invoice.pdf"  PDF  HIGH  complete
+  form • byte 868 • object 7 • Interactive field retains a current value
+  Clear current and default values, then flatten only the intended appearance in a new copy.
+"corpus/form/payroll.pdf"  PDF  HIGH  complete
+  form • byte 802 • object 7 • Interactive field retains a current value
+  Clear current and default values, then flatten only the intended appearance in a new copy.
+"corpus/form/source.pdf"  PDF  HIGH  complete
+  form • byte 874 • object 7 • Interactive field retains a default value
+  Clear current and default values, then flatten only the intended appearance in a new copy.
+"corpus/metadata/author.png"  PNG  HIGH  complete
+  metadata • byte 37 • PNG tEXt • text field
+  Strip ancillary metadata from an export. Check orientation, colors and the resulting tags.
+"corpus/metadata/coordinates.jpg"  JPEG  HIGH  complete
+  metadata • byte 20 • JPEG APP1 EXIF GPS directory
+  Strip ancillary metadata from an export. Check orientation, colors and the resulting tags.
+"corpus/metadata/creator.jpg"  JPEG  HIGH  complete
+  metadata • byte 20 • JPEG APP1 XMP packet
+  Strip ancillary metadata from an export. Check orientation, colors and the resulting tags.
+"corpus/metadata/packet.png"  PNG  HIGH  complete
+  metadata • byte 37 • PNG iTXt • XMP packet
+  Strip ancillary metadata from an export. Check orientation, colors and the resulting tags.
+"corpus/metadata/software.png"  PNG  HIGH  complete
+  metadata • byte 37 • PNG tEXt • Software tag
+  Strip ancillary metadata from an export. Check orientation, colors and the resulting tags.
+"corpus/overlay/brief.pdf"  PDF  HIGH  complete
+  overlay • byte 608 • object 4 • Dark rectangle filled after overlapping text
+  Apply true redactions that remove text. Export a new copy and check text selection and rendering.
+"corpus/overlay/contract.pdf"  PDF  HIGH  complete
+  overlay • byte 296 • object 4 • decoded +309 • Dark rectangle filled after overlapping text
+  Apply true redactions that remove text. Export a new copy and check text selection and rendering.
+"corpus/overlay/invoice.pdf"  PDF  HIGH  complete
+  overlay • byte 587 • object 4 • Dark rectangle filled after overlapping text
+  Apply true redactions that remove text. Export a new copy and check text selection and rendering.
+"corpus/overlay/payroll.pdf"  PDF  HIGH  complete
+  overlay • byte 715 • object 6 • Dark rectangle filled after overlapping text
+  Apply true redactions that remove text. Export a new copy and check text selection and rendering.
+"corpus/overlay/source.pdf"  PDF  HIGH  complete
+  overlay • byte 611 • object 4 • Dark rectangle filled after overlapping text
+  Apply true redactions that remove text. Export a new copy and check text selection and rendering.
+"corpus/revision/brief.pdf"  PDF  HIGH  complete
+  revision • byte 249 • object 4 • Superseded object retained in an earlier cross-reference table
+  Rewrite to a new file without incremental history. Preserve the signed original separately.
+"corpus/revision/contract.pdf"  PDF  HIGH  complete
+  revision • byte 249 • object 4 • Superseded object retained in an earlier cross-reference table
+  Rewrite to a new file without incremental history. Preserve the signed original separately.
+"corpus/revision/invoice.pdf"  PDF  HIGH  complete
+  revision • byte 249 • object 4 • Superseded object retained in an earlier cross-reference table
+  Rewrite to a new file without incremental history. Preserve the signed original separately.
+"corpus/revision/payroll.pdf"  PDF  HIGH  complete
+  revision • byte 249 • object 4 • Superseded object retained in an earlier cross-reference table
+  Rewrite to a new file without incremental history. Preserve the signed original separately.
+"corpus/revision/source.pdf"  PDF  HIGH  complete
+  revision • byte 249 • object 4 • Superseded object retained in an earlier cross-reference table
+  Rewrite to a new file without incremental history. Preserve the signed original separately.

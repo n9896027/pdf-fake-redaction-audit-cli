@@ -1,0 +1,283 @@
+[
+  {
+    "file": "overlay/invoice.pdf",
+    "note": "Black fill after literal text",
+    "sha256": "1ba27aa10772b9d07a57d82b7e48623689d8a93e454f8e31365f6fc1aa154793",
+    "expected": {
+      "type": "overlay",
+      "object": 4,
+      "offset": 587
+    }
+  },
+  {
+    "file": "annotation/invoice.pdf",
+    "note": "Hidden sticky note",
+    "sha256": "9e4028d4d776b02b06e19ea911c1a16fb342a162466ef0504c36364105b80c0e",
+    "expected": {
+      "type": "annotation",
+      "object": 6,
+      "offset": 744
+    }
+  },
+  {
+    "file": "revision/invoice.pdf",
+    "note": "Replaced page stream retains a prior invoice draft",
+    "sha256": "69c2226a126c859987ba1cc8e2d7dd393433993b6f9e9890b95fec12dd8e0a31",
+    "expected": {
+      "type": "revision",
+      "object": 4,
+      "offset": 249
+    }
+  },
+  {
+    "file": "form/invoice.pdf",
+    "note": "Hidden current value",
+    "sha256": "62f290fc4f2f33466ea5ce94e2e971a3befbb509b822396e98f7d42f3b3c0c6f",
+    "expected": {
+      "type": "form",
+      "object": 7,
+      "offset": 868
+    }
+  },
+  {
+    "file": "overlay/brief.pdf",
+    "note": "RGB fill over a text array",
+    "sha256": "adc0619327d42234c169136e8c862717568f4e7b4148bcca0c5b7c69fccaa71c",
+    "expected": {
+      "type": "overlay",
+      "object": 4,
+      "offset": 608
+    }
+  },
+  {
+    "file": "annotation/brief.pdf",
+    "note": "Hidden note with closed popup",
+    "sha256": "222b470961424fa6717b5cc72370627d3e094b6292c49790fe904c482a1f98ba",
+    "expected": {
+      "type": "annotation",
+      "object": 6,
+      "offset": 749
+    }
+  },
+  {
+    "file": "revision/brief.pdf",
+    "note": "Replaced page stream retains a prior brief draft",
+    "sha256": "75247035c89166f6109ac8e5140e2fc5600e7f12df28ff007307489afde16a42",
+    "expected": {
+      "type": "revision",
+      "object": 4,
+      "offset": 249
+    }
+  },
+  {
+    "file": "form/brief.pdf",
+    "note": "Default value only",
+    "sha256": "e3a81f16b0329687f6a4fd5c3541a2164453f8f2feb59fc9d70362e8ebba2695",
+    "expected": {
+      "type": "form",
+      "object": 7,
+      "offset": 868
+    }
+  },
+  {
+    "file": "overlay/source.pdf",
+    "note": "CMYK fill over hexadecimal text",
+    "sha256": "16d540e60db9a522695585be849ba279ef4d61fd94757932deee9fdea4c996f8",
+    "expected": {
+      "type": "overlay",
+      "object": 4,
+      "offset": 611
+    }
+  },
+  {
+    "file": "annotation/source.pdf",
+    "note": "NoView free text",
+    "sha256": "b2dbdfa8e44f1946ba3b04db301538ce9526682ea0685d34d2b0bd071a0c9cef",
+    "expected": {
+      "type": "annotation",
+      "object": 6,
+      "offset": 749
+    }
+  },
+  {
+    "file": "revision/source.pdf",
+    "note": "Replaced page stream retains a prior source draft",
+    "sha256": "a09a818193182624840b4bcd2f6b32bc41340a4d7653a9822d46e9192bd42a6f",
+    "expected": {
+      "type": "revision",
+      "object": 4,
+      "offset": 249
+    }
+  },
+  {
+    "file": "form/source.pdf",
+    "note": "Blank display with a default",
+    "sha256": "20eda9f90a430be424acb7b8704c9e7dff461a9a1b304759c8425833904f26f0",
+    "expected": {
+      "type": "form",
+      "object": 7,
+      "offset": 874
+    }
+  },
+  {
+    "file": "overlay/payroll.pdf",
+    "note": "Separate text and paint streams",
+    "sha256": "de531eaef2c2d0c56b1a6b1c3846f6afaa6c489392ae55c3fb8ed875db017fdf",
+    "expected": {
+      "type": "overlay",
+      "object": 6,
+      "offset": 715
+    }
+  },
+  {
+    "file": "annotation/payroll.pdf",
+    "note": "Invisible hidden comment",
+    "sha256": "bea5daa997d6309d58203ff348560855eb81639e6c8624c5c39f84e16b9984c4",
+    "expected": {
+      "type": "annotation",
+      "object": 6,
+      "offset": 744
+    }
+  },
+  {
+    "file": "revision/payroll.pdf",
+    "note": "Replaced page stream retains a prior payroll draft",
+    "sha256": "bca05a3da6aabcf6e656444882ddc3a047f96ec0958af567094b8bd2d786aba9",
+    "expected": {
+      "type": "revision",
+      "object": 4,
+      "offset": 249
+    }
+  },
+  {
+    "file": "form/payroll.pdf",
+    "note": "Parent field with a hex value",
+    "sha256": "8474351a944940327f2a82e7d5d8bd74d50dfd34ab42ec75c63c1cc02ef368d0",
+    "expected": {
+      "type": "form",
+      "object": 7,
+      "offset": 802
+    }
+  },
+  {
+    "file": "overlay/contract.pdf",
+    "note": "Compressed text and rectangle",
+    "sha256": "516fa7989b44a884bc1432a9090669dbb23ee8ee73600f37483405170714dcb1",
+    "expected": {
+      "type": "overlay",
+      "object": 4,
+      "offset": 296,
+      "decodedOffset": 309
+    }
+  },
+  {
+    "file": "annotation/contract.pdf",
+    "note": "NoView popup parent",
+    "sha256": "6a65a9bb0346722d23c24b071a8cc172482c846b0c75269950b707f02d85ea17",
+    "expected": {
+      "type": "annotation",
+      "object": 6,
+      "offset": 750
+    }
+  },
+  {
+    "file": "revision/contract.pdf",
+    "note": "Replaced page stream retains a prior contract draft",
+    "sha256": "1af31895e8615a1d89b2685cb76e6aff95e653ca95b0a23a408aae814e54d21e",
+    "expected": {
+      "type": "revision",
+      "object": 4,
+      "offset": 249
+    }
+  },
+  {
+    "file": "form/contract.pdf",
+    "note": "Parent default behind a widget",
+    "sha256": "fc1a6db86a0b8a8bc591433692768347c458ed9294b89b65dbe12167db7f1cca",
+    "expected": {
+      "type": "form",
+      "object": 7,
+      "offset": 802
+    }
+  },
+  {
+    "file": "metadata/author.png",
+    "note": "PNG text author",
+    "sha256": "d134bed8f9823b2fc094759e52f0bc8060e56632ad3ac1c8ed248e55f5ed1489",
+    "expected": {
+      "type": "metadata",
+      "object": null,
+      "offset": 37
+    }
+  },
+  {
+    "file": "metadata/software.png",
+    "note": "PNG software string",
+    "sha256": "feea48b8c363b3f82de9e06c9348f27b2847b3f6122e79217719acc0ecf8d632",
+    "expected": {
+      "type": "metadata",
+      "object": null,
+      "offset": 37
+    }
+  },
+  {
+    "file": "metadata/packet.png",
+    "note": "PNG international text with XMP",
+    "sha256": "3bae2269efafe2ccc3547f1bf96a818518499bdb8c8254210d50a544b85df11e",
+    "expected": {
+      "type": "metadata",
+      "object": null,
+      "offset": 37
+    }
+  },
+  {
+    "file": "metadata/coordinates.jpg",
+    "note": "EXIF GPS IFD with fictional zero coordinates",
+    "sha256": "70b02e11b91cb891eff4a256c2105f57c4bbd54547eb00619f6bc13646fe4e50",
+    "expected": {
+      "type": "metadata",
+      "object": null,
+      "offset": 20
+    }
+  },
+  {
+    "file": "metadata/creator.jpg",
+    "note": "JPEG APP1 XMP creator tool",
+    "sha256": "5e368b09d9f679639a05de1edb93b898ac01b0686a39fcaf285f8b9cd00df149",
+    "expected": {
+      "type": "metadata",
+      "object": null,
+      "offset": 20
+    }
+  },
+  {
+    "file": "clean/bar.pdf",
+    "note": "Black bar with no underlying text",
+    "sha256": "f3734cb42c1c358caaf63b1cb242e990cf16f51364163e972a9ba13f62aa23dc",
+    "expected": null
+  },
+  {
+    "file": "clean/divider.pdf",
+    "note": "Black divider below visible text",
+    "sha256": "82230530bb003127146607887b12ecb4897a4b0218b2e8f95dd2a3ded00a764e",
+    "expected": null
+  },
+  {
+    "file": "clean/manual.pdf",
+    "note": "PDF terms printed as ordinary text",
+    "sha256": "f3073baef535278c03524d9ba9f8c8f2328b180d6f13731a8e0b123deb7b3bd2",
+    "expected": null
+  },
+  {
+    "file": "clean/pixels.png",
+    "note": "PNG pixels only",
+    "sha256": "96436cd3ef265889a59127eeb00a18cb2c4ec6e18fa808c2e3b5c55a3e3423e3",
+    "expected": null
+  },
+  {
+    "file": "clean/grayscale.jpg",
+    "note": "JPEG with only a JFIF header",
+    "sha256": "3c8b7aff9ea8646881631c4ba3982baae7f765d69a0a5a876b62767d0b13af1c",
+    "expected": null
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "samples": 30,
+  "positive": 25,
+  "controls": 5,
+  "detected": 25,
+  "exact": 25,
+  "falsePositives": 0,
+  "detectionRate": 1,
+  "falsePositiveRate": 0,
+  "incomplete": 0,
+  "passed": true
+}

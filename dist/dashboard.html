@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Redaction audit · Fixture benchmark</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ee;--card:#fffefa;--ink:#102f32;--muted:#526767;--rule:#d8dfd9;--teal:#00685b;--orange:#b74419;--mint:#c8f6df;--mono:ui-monospace,'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+main,header>div,footer{width:min(1190px,92%);margin:auto}
+header{background:var(--ink);color:var(--card)}
+header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{min-height:66px}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;letter-spacing:-.4px;font-weight:650}
+.small,small,.tag,dt,footer{font:600 11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:1.15px}
+.online{color:var(--mint);display:flex;align-items:center;gap:9px}
+.online:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#8df3be}
+.title{padding:34px 0 25px;align-items:flex-end}
+h1{font:normal clamp(38px,4vw,59px)/1 Georgia,serif;letter-spacing:-2px}
+.title p{margin-top:12px;color:var(--muted);font-size:16px}
+.stamp{padding:9px 12px;border:1px solid currentColor;border-radius:4px;color:var(--teal);transform:rotate(-2deg);margin:0 4px 6px}
+.overview{display:grid;grid-template-columns:1.06fr 1fr;background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.summary,.graph{padding:24px 28px}
+.summary{display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:white}
+.summary .small{color:#a3d0c8}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.metric+ .metric{padding-left:28px;border-left:1px solid #406162}
+.metric b{display:block;font:500 clamp(44px,4.5vw,68px)/1.1 Georgia,serif;letter-spacing:-3px;color:var(--mint);margin:5px 0}
+.metric span{color:#c0d5d1;font-size:14px}
+.trail{display:flex;gap:4px;margin-bottom:10px}
+.trail i{flex:1;height:12px;background:var(--mint);border-radius:2px}
+.trail i.control{background:#efb56e}
+.trail i.bad{background:#ff7043}
+#exact{font-size:13px;color:#d3e7e3}
+h2{font-size:21px;font-weight:640;letter-spacing:-.6px}
+.graph{display:flex;flex-direction:column;justify-content:center}
+.graph small{color:var(--muted)}
+#chart{display:block;width:100%;height:182px;margin-top:6px}
+#chart text{font-size:14px;fill:var(--ink)}
+#chart .axis{font:12px var(--mono);fill:var(--muted)}
+.section{margin:34px 0 16px}
+.section h2{font:normal 32px Georgia,serif;letter-spacing:-1px}
+#count{font:13px var(--mono);color:var(--muted);margin-left:8px}
+button,select{font:inherit;color:inherit;min-height:46px;min-width:46px;cursor:pointer;touch-action:manipulation}
+select{background:var(--card);border:1px solid #a8b9b5;padding:0 32px 0 14px;border-radius:9px;font-weight:550;font-size:14px;appearance:none;width:100%}
+label{position:relative;display:inline-flex;min-width:0}
+label:after{position:absolute;pointer-events:none;content:'';right:15px;top:17px;width:7px;height:7px;transform:rotate(45deg);border:solid var(--teal);border-width:0 2px 2px 0}
+:focus-visible{outline:3px solid #d76b2a;outline-offset:-3px}
+.catalog{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+.table,aside{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;min-width:0}
+.tablehead,.row{display:grid;grid-template-columns:1.2fr 1fr .58fr 16px;align-items:center;padding:0 20px;gap:10px}
+.tablehead{min-height:43px;color:var(--muted)}
+.row{width:100%;text-align:left;border:0;background:transparent;border-top:1px solid var(--rule);min-height:60px;font-size:14px}
+.row:hover{background:#f3f8f4}
+.row[aria-pressed=true]{box-shadow:inset 4px 0 var(--teal);background:#e4f4ec}
+.row strong{font-weight:610;letter-spacing:-.25px}
+.row svg{color:var(--teal)}
+.tag{display:inline-block;justify-self:start;letter-spacing:.6px;border-radius:5px;padding:4px 8px;font-size:11px}
+.high{color:#943817;background:#ffecdc}
+.none{color:#065c4a;background:#dcf6e8}
+.unknown{color:#744304;background:#f8e9bd}
+aside{position:sticky;top:16px;padding:24px;overflow-wrap:anywhere}
+aside .small{color:var(--teal)}
+h3{font-size:24px;letter-spacing:-.7px;margin:16px 0 3px}
+#note{color:var(--muted)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0;padding:16px 0;border-block:1px solid var(--rule)}
+dt{color:var(--muted);font-size:10px}
+dd{margin:6px 0 0;font:600 16px var(--mono)}
+#finding{font-weight:560}
+#location{font:13px/1.6 var(--mono);color:var(--muted);margin-top:8px}
+.action{background:#f0f4ed;border-radius:9px;padding:16px;margin:18px 0}
+.action p{margin-top:6px}
+#back{display:none}
+footer{padding:25px 0 40px;color:var(--muted)}
+@media(max-width:900px){
+ .overview{grid-template-columns:1fr 1fr}
+ .summary,.graph,aside{padding:18px}
+ .catalog{grid-template-columns:1.18fr 1fr;gap:12px}
+ .row,.tablehead{padding:0 12px;gap:6px;font-size:13px}
+ .tablehead{font-size:10px}
+ .metric+.metric{padding-left:16px}
+ .stamp{display:none}
+}
+@media(max-width:760px){
+ .overview,.catalog{grid-template-columns:1fr}
+ .title{padding:23px 0 18px}
+ .title p{font-size:14px;margin-top:8px}
+ .brand{font-size:16px;gap:8px}
+ header>div{min-height:56px}
+ .online{font-size:10px;letter-spacing:.6px}
+ .section{align-items:stretch;flex-direction:column;margin:23px 0 12px;gap:12px}
+ .section h2{font-size:28px}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ select{font-size:13px;padding-left:10px}
+ .metrics{margin:13px 0;gap:10px}
+ .metric b{font-size:44px}
+ .metric span,#exact{font-size:12px}
+ .graph{padding:14px 18px 10px}
+ #chart{height:152px;margin:4px 0 0}
+ .graph h2{font-size:17px}
+ .graph small{font-size:10px}
+ .row,.tablehead{grid-template-columns:1.1fr 1fr auto 12px;gap:5px}
+ .row{font-size:12px}
+ aside{display:none;position:static}
+ aside.open{display:block;grid-row:1}
+ #back{display:block;border:1px solid var(--rule);background:white;border-radius:8px;width:100%;margin-top:16px}
+ .tag{font-size:10px;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2" width="23" height="28" rx="3" fill="#c8f6df"/><path stroke="#102f32" stroke-width="2" d="M9 8h12M9 23h8"/><path stroke="#f2ae64" stroke-width="7" d="M1 15.5h30"/></svg>Redaction audit</div><span class="online small">Offline report</span></div></header>
+<main>
+<div class="title flex"><div><h1>Privacy benchmark</h1><p>30 synthetic files · 5 privacy risks · PDF, PNG and JPEG</p></div><div class="stamp small" id="stamp"></div></div>
+<div class="overview">
+<section class="summary"><div class="small">Test results &nbsp; / &nbsp; Full corpus</div>
+<div class="metrics">
+<div class="metric">Detection rate<b id="rate"></b><span id="found"></span></div>
+<div class="metric">False positives<b id="fp"></b><span id="controls"></span></div>
+</div>
+<div><div class="trail" id="trail" aria-hidden="true"></div><p id="exact"></p></div>
+</section>
+<section class="graph"><div class="flex"><h2>Risk distribution</h2><small>Flagged / tested</small></div>
+<svg id="chart" role="img" aria-label="Flagged files by risk"></svg></section>
+</div>
+<section class="section flex">
+<h2>Case files <span id="count" aria-live="polite"></span></h2>
+<div class="flex controls">
+<label><select id="filter" aria-label="Filter by risk"><option value="all">All categories</option></select></label>
+<label><select id="sort" aria-label="Sort case files"><option value="category">By category</option><option value="file">By filename</option><option value="offset">By byte offset</option><option value="size">Largest first</option></select></label>
+</div></section>
+<div class="catalog">
+<section class="table" aria-label="Samples"><div class="tablehead small"><span>File</span><span>Check</span><span>Risk</span></div><div id="rows"></div></section>
+<aside id="detail" aria-live="polite" tabindex="-1">
+<div class="flex"><span class="small">Structural evidence</span><span class="tag" id="status"></span></div>
+<h3 id="file"></h3><p id="note"></p>
+<dl><div><dt>Byte offset</dt><dd id="offset"></dd></div><div><dt>Object</dt><dd id="object"></dd></div><div><dt>File bytes</dt><dd id="size"></dd></div></dl>
+<p id="finding"></p><p id="location"></p>
+<div class="action"><span class="small">Next step</span><p id="advice"></p></div>
+<p id="match"></p>
+<button type="button" id="back">Back to files</button>
+</aside>
+</div>
+</main>
+<footer>Fixture results only. Review real exports separately.</footer>
+<script>
+const {summary:s,groups,cases}={"summary":{"samples":30,"positive":25,"controls":5,"detected":25,"exact":25,"falsePositives":0,"detectionRate":1,"falsePositiveRate":0,"incomplete":0,"passed":true},"groups":[{"id":"overlay","label":"Text overlays","count":5,"flagged":5,"matched":5},{"id":"annotation","label":"Annotations","count":5,"flagged":5,"matched":5},{"id":"revision","label":"Old revisions","count":5,"flagged":5,"matched":5},{"id":"form","label":"Form values","count":5,"flagged":5,"matched":5},{"id":"metadata","label":"Image metadata","count":5,"flagged":5,"matched":5},{"id":"clean","label":"Clean controls","count":5,"flagged":0,"matched":5}],"cases":[{"file":"overlay/invoice.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"overlay","risk":"high","offset":587,"object":4,"evidence":"Dark rectangle filled after overlapping text","text":{"object":4,"offset":563},"advice":"Apply true redactions that remove text. Export a new copy and check text selection and rendering."}],"note":"Black fill after literal text","bytes":863,"sha256":"1ba27aa10772b9d07a57d82b7e48623689d8a93e454f8e31365f6fc1aa154793","expected":{"type":"overlay","object":4,"offset":587},"exact":true,"category":"overlay"},{"file":"annotation/invoice.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"annotation","risk":"high","offset":744,"object":6,"evidence":"Hidden or non-viewing annotation retaining content","advice":"Remove review comments and linked popups on a copy. Inspect the annotation list again."}],"note":"Hidden sticky note","bytes":990,"sha256":"9e4028d4d776b02b06e19ea911c1a16fb342a162466ef0504c36364105b80c0e","expected":{"type":"annotation","object":6,"offset":744},"exact":true,"category":"annotation"},{"file":"revision/invoice.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"revision","risk":"high","offset":249,"object":4,"evidence":"Superseded object retained in an earlier cross-reference table","advice":"Rewrite to a new file without incremental history. Preserve the signed original separately."}],"note":"Replaced page stream retains a prior invoice draft","bytes":1296,"sha256":"69c2226a126c859987ba1cc8e2d7dd393433993b6f9e9890b95fec12dd8e0a31","expected":{"type":"revision","object":4,"offset":249},"exact":true,"category":"revision"},{"file":"form/invoice.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"form","risk":"high","offset":868,"object":7,"evidence":"Interactive field retains a current value","advice":"Clear current and default values, then flatten only the intended appearance in a new copy."}],"note":"Hidden current value","bytes":1127,"sha256":"62f290fc4f2f33466ea5ce94e2e971a3befbb509b822396e98f7d42f3b3c0c6f","expected":{"type":"form","object":7,"offset":868},"exact":true,"category":"form"},{"file":"overlay/brief.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"overlay","risk":"high","offset":608,"object":4,"evidence":"Dark rectangle filled after overlapping text","text":{"object":4,"offset":579},"advice":"Apply true redactions that remove text. Export a new copy and check text selection and rendering."}],"note":"RGB fill over a text array","bytes":885,"sha256":"adc0619327d42234c169136e8c862717568f4e7b4148bcca0c5b7c69fccaa71c","expected":{"type":"overlay","object":4,"offset":608},"exact":true,"category":"overlay"},{"file":"annotation/brief.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"annotation","risk":"high","offset":749,"object":6,"evidence":"Hidden or non-viewing annotation with popup retaining content","advice":"Remove review comments and linked popups on a copy. Inspect the annotation list again."}],"note":"Hidden note with closed popup","bytes":1138,"sha256":"222b470961424fa6717b5cc72370627d3e094b6292c49790fe904c482a1f98ba","expected":{"type":"annotation","object":6,"offset":749},"exact":true,"category":"annotation"},{"file":"revision/brief.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"revision","risk":"high","offset":249,"object":4,"evidence":"Superseded object retained in an earlier cross-reference table","advice":"Rewrite to a new file without incremental history. Preserve the signed original separately."}],"note":"Replaced page stream retains a prior brief draft","bytes":1295,"sha256":"75247035c89166f6109ac8e5140e2fc5600e7f12df28ff007307489afde16a42","expected":{"type":"revision","object":4,"offset":249},"exact":true,"category":"revision"},{"file":"form/brief.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"form","risk":"high","offset":868,"object":7,"evidence":"Interactive field retains a default value","advice":"Clear current and default values, then flatten only the intended appearance in a new copy."}],"note":"Default value only","bytes":1126,"sha256":"e3a81f16b0329687f6a4fd5c3541a2164453f8f2feb59fc9d70362e8ebba2695","expected":{"type":"form","object":7,"offset":868},"exact":true,"category":"form"},{"file":"overlay/source.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"overlay","risk":"high","offset":611,"object":4,"evidence":"Dark rectangle filled after overlapping text","text":{"object":4,"offset":581},"advice":"Apply true redactions that remove text. Export a new copy and check text selection and rendering."}],"note":"CMYK fill over hexadecimal text","bytes":887,"sha256":"16d540e60db9a522695585be849ba279ef4d61fd94757932deee9fdea4c996f8","expected":{"type":"overlay","object":4,"offset":611},"exact":true,"category":"overlay"},{"file":"annotation/source.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"annotation","risk":"high","offset":749,"object":6,"evidence":"Hidden or non-viewing annotation retaining content","advice":"Remove review comments and linked popups on a copy. Inspect the annotation list again."}],"note":"NoView free text","bytes":1014,"sha256":"b2dbdfa8e44f1946ba3b04db301538ce9526682ea0685d34d2b0bd071a0c9cef","expected":{"type":"annotation","object":6,"offset":749},"exact":true,"category":"annotation"},{"file":"revision/source.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"revision","risk":"high","offset":249,"object":4,"evidence":"Superseded object retained in an earlier cross-reference table","advice":"Rewrite to a new file without incremental history. Preserve the signed original separately."}],"note":"Replaced page stream retains a prior source draft","bytes":1293,"sha256":"a09a818193182624840b4bcd2f6b32bc41340a4d7653a9822d46e9192bd42a6f","expected":{"type":"revision","object":4,"offset":249},"exact":true,"category":"revision"},{"file":"form/source.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"form","risk":"high","offset":874,"object":7,"evidence":"Interactive field retains a default value","advice":"Clear current and default values, then flatten only the intended appearance in a new copy."}],"note":"Blank display with a default","bytes":1133,"sha256":"20eda9f90a430be424acb7b8704c9e7dff461a9a1b304759c8425833904f26f0","expected":{"type":"form","object":7,"offset":874},"exact":true,"category":"form"},{"file":"overlay/payroll.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"overlay","risk":"high","offset":715,"object":6,"evidence":"Dark rectangle filled after overlapping text","text":{"object":4,"offset":571},"advice":"Apply true redactions that remove text. Export a new copy and check text selection and rendering."}],"note":"Separate text and paint streams","bytes":941,"sha256":"de531eaef2c2d0c56b1a6b1c3846f6afaa6c489392ae55c3fb8ed875db017fdf","expected":{"type":"overlay","object":6,"offset":715},"exact":true,"category":"overlay"},{"file":"annotation/payroll.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"annotation","risk":"high","offset":744,"object":6,"evidence":"Hidden or non-viewing annotation retaining content","advice":"Remove review comments and linked popups on a copy. Inspect the annotation list again."}],"note":"Invisible hidden comment","bytes":990,"sha256":"bea5daa997d6309d58203ff348560855eb81639e6c8624c5c39f84e16b9984c4","expected":{"type":"annotation","object":6,"offset":744},"exact":true,"category":"annotation"},{"file":"revision/payroll.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"revision","risk":"high","offset":249,"object":4,"evidence":"Superseded object retained in an earlier cross-reference table","advice":"Rewrite to a new file without incremental history. Preserve the signed original separately."}],"note":"Replaced page stream retains a prior payroll draft","bytes":1296,"sha256":"bca05a3da6aabcf6e656444882ddc3a047f96ec0958af567094b8bd2d786aba9","expected":{"type":"revision","object":4,"offset":249},"exact":true,"category":"revision"},{"file":"form/payroll.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"form","risk":"high","offset":802,"object":7,"evidence":"Interactive field retains a current value","advice":"Clear current and default values, then flatten only the intended appearance in a new copy."}],"note":"Parent field with a hex value","bytes":1216,"sha256":"8474351a944940327f2a82e7d5d8bd74d50dfd34ab42ec75c63c1cc02ef368d0","expected":{"type":"form","object":7,"offset":802},"exact":true,"category":"form"},{"file":"overlay/contract.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"overlay","risk":"high","offset":296,"object":4,"evidence":"Dark rectangle filled after overlapping text","decodedOffset":309,"text":{"object":4,"offset":296,"decodedOffset":282},"advice":"Apply true redactions that remove text. Export a new copy and check text selection and rendering."}],"note":"Compressed text and rectangle","bytes":789,"sha256":"516fa7989b44a884bc1432a9090669dbb23ee8ee73600f37483405170714dcb1","expected":{"type":"overlay","object":4,"offset":296,"decodedOffset":309},"exact":true,"category":"overlay"},{"file":"annotation/contract.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"annotation","risk":"high","offset":750,"object":6,"evidence":"Hidden or non-viewing annotation with popup retaining content","advice":"Remove review comments and linked popups on a copy. Inspect the annotation list again."}],"note":"NoView popup parent","bytes":1142,"sha256":"6a65a9bb0346722d23c24b071a8cc172482c846b0c75269950b707f02d85ea17","expected":{"type":"annotation","object":6,"offset":750},"exact":true,"category":"annotation"},{"file":"revision/contract.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"revision","risk":"high","offset":249,"object":4,"evidence":"Superseded object retained in an earlier cross-reference table","advice":"Rewrite to a new file without incremental history. Preserve the signed original separately."}],"note":"Replaced page stream retains a prior contract draft","bytes":1294,"sha256":"1af31895e8615a1d89b2685cb76e6aff95e653ca95b0a23a408aae814e54d21e","expected":{"type":"revision","object":4,"offset":249},"exact":true,"category":"revision"},{"file":"form/contract.pdf","format":"PDF","status":"complete","risk":"high","findings":[{"type":"form","risk":"high","offset":802,"object":7,"evidence":"Interactive field retains a default value","advice":"Clear current and default values, then flatten only the intended appearance in a new copy."}],"note":"Parent default behind a widget","bytes":1198,"sha256":"fc1a6db86a0b8a8bc591433692768347c458ed9294b89b65dbe12167db7f1cca","expected":{"type":"form","object":7,"offset":802},"exact":true,"category":"form"},{"file":"metadata/author.png","format":"PNG","status":"complete","risk":"high","findings":[{"type":"metadata","risk":"high","offset":37,"object":null,"evidence":"PNG tEXt • text field","advice":"Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."}],"note":"PNG text author","bytes":246,"sha256":"d134bed8f9823b2fc094759e52f0bc8060e56632ad3ac1c8ed248e55f5ed1489","expected":{"type":"metadata","object":null,"offset":37},"exact":true,"category":"metadata"},{"file":"metadata/software.png","format":"PNG","status":"complete","risk":"high","findings":[{"type":"metadata","risk":"high","offset":37,"object":null,"evidence":"PNG tEXt • Software tag","advice":"Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."}],"note":"PNG software string","bytes":244,"sha256":"feea48b8c363b3f82de9e06c9348f27b2847b3f6122e79217719acc0ecf8d632","expected":{"type":"metadata","object":null,"offset":37},"exact":true,"category":"metadata"},{"file":"metadata/packet.png","format":"PNG","status":"complete","risk":"high","findings":[{"type":"metadata","risk":"high","offset":37,"object":null,"evidence":"PNG iTXt • XMP packet","advice":"Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."}],"note":"PNG international text with XMP","bytes":471,"sha256":"3bae2269efafe2ccc3547f1bf96a818518499bdb8c8254210d50a544b85df11e","expected":{"type":"metadata","object":null,"offset":37},"exact":true,"category":"metadata"},{"file":"metadata/coordinates.jpg","format":"JPEG","status":"complete","risk":"high","findings":[{"type":"metadata","risk":"high","offset":20,"object":null,"evidence":"JPEG APP1 EXIF GPS directory","advice":"Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."}],"note":"EXIF GPS IFD with fictional zero coordinates","bytes":316,"sha256":"70b02e11b91cb891eff4a256c2105f57c4bbd54547eb00619f6bc13646fe4e50","expected":{"type":"metadata","object":null,"offset":20},"exact":true,"category":"metadata"},{"file":"metadata/creator.jpg","format":"JPEG","status":"complete","risk":"high","findings":[{"type":"metadata","risk":"high","offset":20,"object":null,"evidence":"JPEG APP1 XMP packet","advice":"Strip ancillary metadata from an export. Check orientation, colors and the resulting tags."}],"note":"JPEG APP1 XMP creator tool","bytes":439,"sha256":"5e368b09d9f679639a05de1edb93b898ac01b0686a39fcaf285f8b9cd00df149","expected":{"type":"metadata","object":null,"offset":20},"exact":true,"category":"metadata"},{"file":"clean/bar.pdf","format":"PDF","status":"complete","risk":"none","findings":[],"note":"Black bar with no underlying text","bytes":811,"sha256":"f3734cb42c1c358caaf63b1cb242e990cf16f51364163e972a9ba13f62aa23dc","expected":null,"exact":true,"category":"clean"},{"file":"clean/divider.pdf","format":"PDF","status":"complete","risk":"none","findings":[],"note":"Black divider below visible text","bytes":856,"sha256":"82230530bb003127146607887b12ecb4897a4b0218b2e8f95dd2a3ded00a764e","expected":null,"exact":true,"category":"clean"},{"file":"clean/manual.pdf","format":"PDF","status":"complete","risk":"none","findings":[],"note":"PDF terms printed as ordinary text","bytes":856,"sha256":"f3073baef535278c03524d9ba9f8c8f2328b180d6f13731a8e0b123deb7b3bd2","expected":null,"exact":true,"category":"clean"},{"file":"clean/pixels.png","format":"PNG","status":"complete","risk":"none","findings":[],"note":"PNG pixels only","bytes":209,"sha256":"96436cd3ef265889a59127eeb00a18cb2c4ec6e18fa808c2e3b5c55a3e3423e3","expected":null,"exact":true,"category":"clean"},{"file":"clean/grayscale.jpg","format":"JPEG","status":"complete","risk":"none","findings":[],"note":"JPEG with only a JFIF header","bytes":178,"sha256":"3c8b7aff9ea8646881631c4ba3982baae7f765d69a0a5a876b62767d0b13af1c","expected":null,"exact":true,"category":"clean"}]}
+const el=id=>document.getElementById(id)
+const put=(id,text)=>el(id).textContent=text
+const group=id=>groups.find(g=>g.id===id)
+const nameOf=r=>r.file.split('/').pop()
+const pct=x=>Number((x*100).toFixed(1))+'%'
+put('rate',pct(s.detectionRate))
+put('fp',pct(s.falsePositiveRate))
+put('found',s.detected+' of '+s.positive+' risks found')
+put('controls',s.falsePositives+' of '+s.controls+' controls flagged')
+put('exact',s.exact+' exact risk locations · '+groups.at(-1).matched+' clean controls matched')
+put('stamp',s.passed?'All fixtures matched':'Review required')
+for(const row of cases){
+  const mark=document.createElement('i')
+  mark.className=row.exact?(row.expected?'':'control'):'bad'
+  el('trail').append(mark)
+}
+for(const g of groups) el('filter').add(new Option(g.label,g.id))
+const chart=el('chart')
+function plot(){
+  chart.replaceChildren()
+  const w=chart.clientWidth,h=chart.clientHeight
+  const x=w<340?111:135, len=w-x-47
+  const svg=(tag,props,text='')=>{
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
+    for(const [k,v] of Object.entries(props)) node.setAttribute(k,v)
+    node.textContent=text
+    chart.append(node)
+  }
+  chart.setAttribute('aria-label',groups.slice(0,5).map(g=>g.label+' '+g.flagged+' of '+g.count).join(', '))
+  groups.slice(0,5).forEach((g,i)=>{
+    const y=(i+.5)*h/5
+    svg('text',{x:0,y:y+5},g.label)
+    for(let n=0;n<g.count;n++) svg('rect',{x:x+n*len/g.count,y:y-6,width:len/g.count-4,height:12,rx:2,fill:n<g.flagged?['#00685b','#12786a','#2d8778','#539886','#6ca892'][i]:'#d8dfd9'})
+    svg('text',{x:w-1,y:y+4,class:'axis','text-anchor':'end'},g.flagged+' / '+g.count)
+  })
+}
+new ResizeObserver(plot).observe(chart)
+plot()
+let selected
+function choose(row,button,focus=false){
+  selected=button
+  for(const b of el('rows').children) b.setAttribute('aria-pressed',String(b===button))
+  const finding=row.findings[0], detail=el('detail')
+  put('file',row.file)
+  put('note',row.note)
+  put('status',row.status==='complete'?row.risk:'Incomplete')
+  el('status').className='tag '+row.risk
+  put('offset',finding?.offset??'—')
+  put('object',finding?.object??'—')
+  put('size',row.bytes)
+  put('finding',finding?.evidence??row.reason??'No targeted structure flagged')
+  const text=finding?.text
+  put('location',finding?['Zero-based byte position',finding.decodedOffset!=null?'decoded +'+finding.decodedOffset:null,
+    text?'text in object '+text.object+' at byte '+text.offset+(text.decodedOffset!=null?' decoded +'+text.decodedOffset:''):null].filter(Boolean).join(' · '):'Control file · '+row.format)
+  put('advice',finding?.advice??row.advice??'Review the visible content and confirm that the intended copy is ready to share.')
+  put('match',row.exact?'Matches the independent fixture record.':'Does not match the fixture record.')
+  detail.classList.toggle('open',focus)
+  if(focus && matchMedia('(max-width:760px)').matches){
+    detail.focus({preventScroll:true})
+    detail.scrollIntoView({block:'start'})
+  }
+}
+function refresh(){
+  const filter=el('filter').value, order=el('sort').value
+  const rows=cases.filter(r=>filter==='all'||r.category===filter)
+  const delta=(a,b)=>order==='size'?b.bytes-a.bytes:order==='offset'?
+    (a.findings[0]?.offset??Infinity)-(b.findings[0]?.offset??Infinity):order==='category'?
+    groups.indexOf(group(a.category))-groups.indexOf(group(b.category)):0
+  rows.sort((a,b)=>delta(a,b)||nameOf(a).localeCompare(nameOf(b),'en'))
+  put('count',rows.length+' / '+cases.length)
+  el('rows').replaceChildren()
+  for(const row of rows){
+    const btn=document.createElement('button')
+    btn.className='row'
+    btn.setAttribute('aria-controls','detail')
+    btn.innerHTML='<strong></strong><span></span><span></span><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M3 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+    btn.children[0].textContent=nameOf(row)
+    btn.children[1].textContent=group(row.category).label
+    btn.children[2].textContent=row.status==='complete'?row.risk:'Check'
+    btn.children[2].className='tag '+row.risk
+    btn.onclick=()=>choose(row,btn,true)
+    el('rows').append(btn)
+  }
+  choose(rows[0],el('rows').firstChild)
+}
+el('back').onclick=()=>{
+  el('detail').classList.remove('open')
+  selected.focus()
+  selected.scrollIntoView({block:'center'})
+}
+el('filter').onchange=el('sort').onchange=refresh
+refresh()
+</script>
+</body>
+</html>

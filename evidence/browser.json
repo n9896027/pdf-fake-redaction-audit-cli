@@ -1,0 +1,95 @@
+{
+  "session": "w2-s6-pdf-redaction-audit",
+  "requests": [
+    "loopback",
+    "file",
+    "file"
+  ],
+  "external": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "views": [
+    {
+      "width": 375,
+      "height": 812,
+      "states": 17,
+      "maxOverflow": 0,
+      "minTarget": 46,
+      "han": 0,
+      "filters": [
+        "overlay",
+        "annotation",
+        "revision",
+        "form",
+        "clean",
+        "metadata"
+      ],
+      "sorts": [
+        "file",
+        "offset",
+        "size"
+      ],
+      "details": [
+        "overlay/contract.pdf",
+        "annotation/contract.pdf",
+        "revision/contract.pdf",
+        "form/contract.pdf",
+        "clean/grayscale.jpg",
+        "metadata/coordinates.jpg"
+      ],
+      "screens": [
+        {
+          "name": "375x812-overview.png",
+          "purple": 0
+        },
+        {
+          "name": "375x812-detail.png",
+          "purple": 0
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "states": 17,
+      "maxOverflow": 0,
+      "minTarget": 46,
+      "han": 0,
+      "filters": [
+        "overlay",
+        "annotation",
+        "revision",
+        "form",
+        "clean",
+        "metadata"
+      ],
+      "sorts": [
+        "file",
+        "offset",
+        "size"
+      ],
+      "details": [
+        "overlay/contract.pdf",
+        "annotation/contract.pdf",
+        "revision/contract.pdf",
+        "form/contract.pdf",
+        "clean/grayscale.jpg",
+        "metadata/coordinates.jpg"
+      ],
+      "screens": [
+        {
+          "name": "1440x900-overview.png",
+          "purple": 0
+        },
+        {
+          "name": "1440x900-detail.png",
+          "purple": 0
+        }
+      ]
+    }
+  ],
+  "port": 64888,
+  "browser": "159.0.8154.6",
+  "closed": true,
+  "portCheck": "ECONNREFUSED"
+}
